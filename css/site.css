@@ -1833,6 +1833,504 @@ address {
   }
 }
 
+/* ==========================================================================
+   Telefono: layout pensato per uno schermo piccolo, non il desktop impilato.
+   Ritmo più stretto, liste compatte al posto delle card con foto grandi,
+   numeri accanto al testo invece che sopra.
+   ========================================================================== */
+
+@media (max-width: 40rem) {
+  :root {
+    --fs-body: 1rem;
+    --fs-lead: 1.0625rem;
+    --fs-h2: 1.875rem;
+    --fs-h3: 1.125rem;
+    --section: 3.25rem;
+    --radius: 1rem;
+  }
+
+  .kicker {
+    margin-bottom: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .section__head {
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .section__head > p {
+    font-size: 0.9375rem;
+  }
+
+  .section__more {
+    margin-top: 1.5rem;
+  }
+
+  /* Barra */
+  .bar__inner {
+    min-height: 4rem;
+  }
+
+  .wordmark__logo {
+    height: 2.5rem;
+  }
+
+  /* Apertura: titolo, foto bassa, strumento che la sormonta */
+  .hero__text {
+    padding: 2rem var(--gutter) 1.75rem;
+  }
+
+  .hero__title {
+    font-size: 2.5rem;
+  }
+
+  .hero__lead {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .hero__more {
+    margin-top: 1rem;
+  }
+
+  .hero__photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .planner {
+    margin: -2.5rem var(--gutter) 2rem;
+    padding: 1.125rem 1.125rem 1rem;
+  }
+
+  .planner__title {
+    font-size: 1.125rem;
+  }
+
+  /* Destinazioni su una riga che scorre, a filo del bordo del riquadro */
+  .planner__options {
+    flex-wrap: nowrap;
+    gap: 0.375rem;
+    margin: 0.75rem -1.125rem 0;
+    padding-inline: 1.125rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1.125rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .planner__options::-webkit-scrollbar {
+    display: none;
+  }
+
+  .planner__option {
+    flex: none;
+    padding-inline: 0.875rem;
+    scroll-snap-align: start;
+  }
+
+  .planner__route {
+    margin-top: 1rem;
+  }
+
+  .planner__place {
+    font-size: 1.0625rem;
+  }
+
+  .planner__km {
+    font-size: 2rem;
+  }
+
+  .planner__figures {
+    margin: 0.5rem 0 0.875rem;
+  }
+
+  /* Servizi in home: righe con miniatura, non card a tutta pagina */
+  .services {
+    gap: 0.5rem;
+  }
+
+  .card,
+  .card--wide,
+  .card:last-child {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .card img,
+  .card--wide img,
+  .card:last-child img {
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+  }
+
+  .card__body {
+    padding: 0.125rem 0 0;
+  }
+
+  .card p {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* In breve: quattro numeri in una griglia 2×2 compatta */
+  .facts {
+    gap: 1.75rem;
+  }
+
+  .facts__intro p {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .facts__list {
+    gap: 0.5rem;
+  }
+
+  .fact {
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .fact__n {
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+  }
+
+  .fact dt {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .fact dd:last-child {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  /* Come lavoriamo: elenco numerato, numero accanto al testo */
+  .steps {
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    padding: 1.125rem 0;
+    background: none;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .steps__n {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .steps p {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Due colonne testo/foto: foto bassa sopra il testo */
+  .split {
+    gap: 1.5rem;
+  }
+
+  .split__media img,
+  .split__media--wide img {
+    aspect-ratio: 2 / 1;
+  }
+
+  .split__text > p:not(.kicker) {
+    margin-top: 1rem;
+  }
+
+  .checks {
+    gap: 0.5rem;
+    margin: 1.25rem 0 1.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .checks li {
+    padding-left: 2rem;
+  }
+
+  .checks li::before {
+    top: 0.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-size: 0.75rem;
+  }
+
+  /* Pagina servizi: foto piccola accanto al titolo */
+  .stack {
+    gap: 2.5rem;
+  }
+
+  .stack > .split {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0 1rem;
+    align-items: center;
+  }
+
+  .stack > .split .split__media {
+    grid-row: span 2;
+  }
+
+  .stack > .split .split__media img {
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+  }
+
+  .stack > .split .split__text {
+    display: contents;
+  }
+
+  .stack > .split .kicker {
+    align-self: end;
+    margin-bottom: 0.25rem;
+  }
+
+  .stack > .split h2 {
+    align-self: start;
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+
+  .stack > .split .split__text > p:not(.kicker),
+  .stack > .split .checks {
+    grid-column: 1 / -1;
+  }
+
+  .stack > .split .checks {
+    margin-bottom: 0;
+  }
+
+  /* Riquadri: compatti, regioni su due colonne */
+  .tiles {
+    gap: 0.5rem;
+  }
+
+  .tiles--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tiles li {
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .tiles__tag {
+    margin-bottom: 0.625rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+  }
+
+  .tiles p {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  /* Domande */
+  .faq {
+    gap: 1.75rem;
+  }
+
+  .faq__intro > p:not(.kicker) {
+    margin: 1rem 0 1rem;
+  }
+
+  .faq summary {
+    gap: 1rem;
+    padding: 1.125rem 0;
+    font-size: 1rem;
+  }
+
+  .faq summary::after {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .faq details p {
+    padding-bottom: 1.125rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Footer: una colonna per la call to action, recapiti affiancati */
+  .footer {
+    padding-top: 3rem;
+  }
+
+  .footer__cta {
+    gap: 1rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .footer__cta p {
+    margin-bottom: 1.25rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+    padding-top: 2.25rem;
+  }
+
+  .footer__brand {
+    display: none;
+  }
+
+  /* Pagine e Sede affiancate, Contatti su tutta la riga (l'email è lunga) */
+  .footer__grid > div:nth-child(3) {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .footer__title {
+    margin-bottom: 0.625rem;
+  }
+
+  .footer ul {
+    gap: 0.375rem;
+  }
+
+  .footer ul a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  .footer__legal {
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .footer__name {
+    margin-top: 1.75rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer__name img {
+    width: 11rem;
+  }
+
+  /* Intestazione delle pagine interne: senza freccia, bassa */
+  .page-hero {
+    padding-block: 1.75rem 2.25rem;
+    background:
+      radial-gradient(30rem 20rem at 100% 0%, rgb(3 64 143 / 0.55), transparent 70%),
+      var(--night);
+  }
+
+  .breadcrumb {
+    margin-bottom: 1rem;
+  }
+
+  .page-hero__grid {
+    gap: 0.875rem;
+  }
+
+  .page-hero h1 {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .page-hero__grid > p {
+    font-size: 1rem;
+  }
+
+  /* Dati e pannelli */
+  .datalist > div {
+    padding-block: 0.75rem;
+  }
+
+  .panel {
+    padding: 1.25rem;
+  }
+
+  .notice {
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .notice .button {
+    width: 100%;
+  }
+
+  /* Contatti: recapiti in due colonne, modulo senza cornice */
+  .contact {
+    gap: 2rem;
+  }
+
+  .contact__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Email in alto, Telefono e Orari affiancati, Sede con il link a Maps sotto */
+  .contact__list > li:nth-child(2) {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .contact__list > li:nth-child(3) {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .contact__list a:not(.link) {
+    display: inline-block;
+    padding-block: 0.125rem;
+  }
+
+  .quote {
+    padding: 0;
+    border: 0;
+  }
+
+  .quote__head {
+    margin-bottom: 1.25rem;
+  }
+
+  .fieldset {
+    margin-bottom: 1.5rem;
+  }
+
+  .fieldset legend {
+    margin-bottom: 0.875rem;
+  }
+
+  .fields {
+    gap: 1rem;
+  }
+
+  .segmented {
+    gap: 0.5rem;
+  }
+
+  .segmented label {
+    padding: 0.625rem 0.75rem;
+  }
+
+  .form-actions {
+    margin-top: 1.5rem;
+  }
+
+  .prose h2 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
