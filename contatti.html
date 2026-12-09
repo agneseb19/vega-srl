@@ -77,142 +77,136 @@
         <div class="quote">
           <div class="quote__head">
             <h2 id="quote-title">Richiesta di preventivo</h2>
-            <p>Bastano 2 minuti</p>
+            <p>3 passi, circa un minuto</p>
           </div>
 
+          <ol class="progress" aria-hidden="true" hidden>
+            <li class="is-current">Cosa</li>
+            <li>Dove e quando</li>
+            <li>Chi siete</li>
+          </ol>
+
           <form id="quote-form" action="preventivo.php" method="post" novalidate>
-            <fieldset class="fieldset">
-              <legend>Chi siete</legend>
-              <div class="fields">
-                <div class="field">
-                  <label for="f-azienda">Azienda <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="f-azienda" name="azienda" type="text" autocomplete="organization" required aria-describedby="e-azienda">
-                  <span class="field__error" id="e-azienda" aria-live="polite"></span>
+            <!-- Passo 1 -->
+            <fieldset class="step" data-step>
+              <legend class="step__title" tabindex="-1"><span class="step__n">Passo 1 di 3</span> Cosa dobbiamo trasportare?</legend>
+              <div class="step__body">
+                <div class="field" role="radiogroup" aria-labelledby="l-servizio" aria-describedby="e-servizio">
+                  <span class="label" id="l-servizio">Che servizio vi serve?</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="servizio" value="Trasporto merci per conto terzi" required><span>Un trasporto</span></label>
+                    <label class="choice"><input type="radio" name="servizio" value="Distribuzione e consegna merci"><span>Un giro di consegne</span></label>
+                    <label class="choice"><input type="radio" name="servizio" value="Consegne programmate"><span>Consegne fisse</span></label>
+                    <label class="choice"><input type="radio" name="servizio" value="Trasporto dedicato all'azienda"><span>Un mezzo dedicato</span></label>
+                    <label class="choice"><input type="radio" name="servizio" value="Soluzione personalizzata"><span>Altro</span></label>
+                    <label class="choice"><input type="radio" name="servizio" value="Non so ancora"><span>Non so ancora</span></label>
+                  </div>
+                  <span class="field__error" id="e-servizio" aria-live="polite"></span>
                 </div>
-                <div class="field">
-                  <label for="f-nome">Nome e cognome <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome">
-                  <span class="field__error" id="e-nome" aria-live="polite"></span>
+
+                <div class="field" role="radiogroup" aria-labelledby="l-merce" aria-describedby="e-merce">
+                  <span class="label" id="l-merce">Che merce è?</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="merce" value="Colli e pacchi" required><span>Colli e pacchi</span></label>
+                    <label class="choice"><input type="radio" name="merce" value="Merce su pallet"><span>Pallet</span></label>
+                    <label class="choice"><input type="radio" name="merce" value="Prodotti sanitari"><span>Prodotti sanitari</span></label>
+                    <label class="choice"><input type="radio" name="merce" value="Merce varia"><span>Merce varia</span></label>
+                    <label class="choice"><input type="radio" name="merce" value="Altro"><span>Altro</span></label>
+                  </div>
+                  <span class="field__error" id="e-merce" aria-live="polite"></span>
                 </div>
-                <div class="field">
-                  <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
-                  <span class="field__error" id="e-email" aria-live="polite"></span>
-                </div>
-                <div class="field">
-                  <label for="f-telefono">Telefono</label>
-                  <input class="input" id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
-                </div>
+              </div>
+              <div class="step__actions">
+                <button class="button" type="button" data-nav="next">Avanti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
               </div>
             </fieldset>
 
-            <fieldset class="fieldset">
-              <legend>Di cosa avete bisogno</legend>
-              <div class="fields">
-                <div class="field">
-                  <label for="f-servizio">Servizio <span class="req" aria-hidden="true">*</span></label>
-                  <select class="select" id="f-servizio" name="servizio" required aria-describedby="e-servizio">
-                    <option value="">Seleziona…</option>
-                    <option>Trasporto merci per conto terzi</option>
-                    <option>Distribuzione e consegna merci</option>
-                    <option>Trasporto dedicato all'azienda</option>
-                    <option>Consegne programmate</option>
-                    <option>Soluzione personalizzata</option>
-                    <option>Non so ancora</option>
-                  </select>
-                  <span class="field__error" id="e-servizio" aria-live="polite"></span>
-                </div>
-                <div class="field">
-                  <label for="f-merce">Tipo di merce <span class="req" aria-hidden="true">*</span></label>
-                  <select class="select" id="f-merce" name="merce" required aria-describedby="e-merce">
-                    <option value="">Seleziona…</option>
-                    <option>Prodotti sanitari</option>
-                    <option>Colli e pacchi</option>
-                    <option>Merce su pallet</option>
-                    <option>Merce varia</option>
-                    <option>Altro</option>
-                  </select>
-                  <span class="field__error" id="e-merce" aria-live="polite"></span>
+            <!-- Passo 2 -->
+            <fieldset class="step" data-step>
+              <legend class="step__title" tabindex="-1"><span class="step__n">Passo 2 di 3</span> Dove e ogni quanto?</legend>
+              <div class="step__body">
+                <div class="fields">
+                  <div class="field">
+                    <label for="f-origine">Ritiro da <span class="opt">facoltativo</span></label>
+                    <input class="input" id="f-origine" name="origine" type="text" placeholder="es. Tivoli">
+                  </div>
+                  <div class="field">
+                    <label for="f-destinazione">Consegna a <span class="opt">facoltativo</span></label>
+                    <input class="input" id="f-destinazione" name="destinazione" type="text" placeholder="es. Pescara">
+                  </div>
                 </div>
 
-                <div class="field field--full" role="radiogroup" aria-labelledby="l-carico">
-                  <span class="label" id="l-carico">Tipo di carico</span>
-                  <div class="segmented">
-                    <label>
-                      <input type="radio" name="carico" value="Colli">
-                      <strong>Colli</strong>
-                      <span>scatole, pacchi</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="carico" value="Pallet">
-                      <strong>Pallet</strong>
-                      <span>merce pallettizzata</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="carico" value="Misto">
-                      <strong>Misto</strong>
-                      <span>colli e pallet</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="carico" value="Da valutare" checked>
-                      <strong>Non so</strong>
-                      <span>ne parliamo</span>
-                    </label>
+                <div class="field" role="radiogroup" aria-labelledby="l-frequenza">
+                  <span class="label" id="l-frequenza">Ogni quanto? <span class="opt">facoltativo</span></span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="frequenza" value="Una tantum"><span>Una volta</span></label>
+                    <label class="choice"><input type="radio" name="frequenza" value="Settimanale"><span>Ogni settimana</span></label>
+                    <label class="choice"><input type="radio" name="frequenza" value="Più volte a settimana"><span>Più volte a settimana</span></label>
+                    <label class="choice"><input type="radio" name="frequenza" value="Giornaliera"><span>Ogni giorno</span></label>
                   </div>
                 </div>
 
                 <div class="field">
-                  <label for="f-origine">Ritiro da</label>
-                  <input class="input" id="f-origine" name="origine" type="text" placeholder="Città o provincia">
+                  <label for="f-messaggio">Altro da sapere? <span class="opt">facoltativo</span></label>
+                  <textarea class="textarea" id="f-messaggio" name="messaggio" rows="3" placeholder="Quantità, orari, richieste particolari…"></textarea>
                 </div>
-                <div class="field">
-                  <label for="f-destinazione">Consegna verso</label>
-                  <input class="input" id="f-destinazione" name="destinazione" type="text" placeholder="Città, provincia o regione">
-                </div>
-                <div class="field">
-                  <label for="f-volumi">Volumi indicativi</label>
-                  <input class="input" id="f-volumi" name="volumi" type="text" placeholder="es. 20 pallet, 300 colli/mese">
-                </div>
-                <div class="field">
-                  <label for="f-frequenza">Frequenza</label>
-                  <select class="select" id="f-frequenza" name="frequenza">
-                    <option value="">Seleziona…</option>
-                    <option>Una tantum</option>
-                    <option>Settimanale</option>
-                    <option>Più volte a settimana</option>
-                    <option>Giornaliera</option>
-                    <option>Da definire</option>
-                  </select>
-                </div>
-                <div class="field field--full">
-                  <label for="f-messaggio">Dettagli</label>
-                  <textarea class="textarea" id="f-messaggio" name="messaggio" rows="5" placeholder="Raccontateci in breve di cosa avete bisogno: tempi, vincoli, richieste particolari."></textarea>
-                </div>
+              </div>
+              <div class="step__actions">
+                <button class="button button--ghost" type="button" data-nav="back">Indietro</button>
+                <button class="button" type="button" data-nav="next">Avanti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
               </div>
             </fieldset>
 
-            <div class="field">
-              <label class="consent" for="f-privacy">
-                <input id="f-privacy" name="privacy" type="checkbox" value="1" required aria-describedby="e-privacy">
-                <span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo. <span class="req" aria-hidden="true">*</span></span>
-              </label>
-              <span class="field__error" id="e-privacy" aria-live="polite"></span>
-            </div>
+            <!-- Passo 3 -->
+            <fieldset class="step" data-step>
+              <legend class="step__title" tabindex="-1"><span class="step__n">Passo 3 di 3</span> A chi mandiamo il preventivo?</legend>
+              <div class="step__body">
+                <div class="fields">
+                  <div class="field">
+                    <label for="f-azienda">Azienda</label>
+                    <input class="input" id="f-azienda" name="azienda" type="text" autocomplete="organization" required aria-describedby="e-azienda">
+                    <span class="field__error" id="e-azienda" aria-live="polite"></span>
+                  </div>
+                  <div class="field">
+                    <label for="f-nome">Nome e cognome</label>
+                    <input class="input" id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome">
+                    <span class="field__error" id="e-nome" aria-live="polite"></span>
+                  </div>
+                  <div class="field">
+                    <label for="f-email">Email</label>
+                    <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+                    <span class="field__error" id="e-email" aria-live="polite"></span>
+                  </div>
+                  <div class="field">
+                    <label for="f-telefono">Telefono <span class="opt">facoltativo</span></label>
+                    <input class="input" id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel">
+                  </div>
+                </div>
 
-            <!-- Anti-spam: campo invisibile e tempo di compilazione -->
-            <div class="hp" aria-hidden="true">
-              <label for="f-website">Lascia vuoto</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <input type="hidden" name="t" value="">
+                <div class="field">
+                  <label class="consent" for="f-privacy">
+                    <input id="f-privacy" name="privacy" type="checkbox" value="1" required aria-describedby="e-privacy">
+                    <span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo.</span>
+                  </label>
+                  <span class="field__error" id="e-privacy" aria-live="polite"></span>
+                </div>
+              </div>
 
-            <div class="form-actions">
-              <p>I campi con * sono obbligatori.</p>
-              <button class="button" type="submit">
-                Invia la richiesta
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-              </button>
-            </div>
+              <!-- Anti-spam: campo invisibile e tempo di compilazione -->
+              <div class="hp" aria-hidden="true">
+                <label for="f-website">Lascia vuoto</label>
+                <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <input type="hidden" name="t" value="">
+
+              <div class="step__actions">
+                <button class="button button--ghost" type="button" data-nav="back">Indietro</button>
+                <button class="button" type="submit">
+                  Invia la richiesta
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </fieldset>
 
             <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
           </form>

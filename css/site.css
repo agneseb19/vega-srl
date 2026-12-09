@@ -399,7 +399,7 @@ address {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(255 255 255 / 0.96);
+  background: var(--white);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1345,6 +1345,11 @@ address {
   line-height: 1.55;
 }
 
+/* Indice dei servizi: serve solo su telefono */
+.svc-nav {
+  display: none;
+}
+
 /* ---------- Varianti della sezione a due colonne ---------- */
 
 .split--reverse .split__media {
@@ -1521,6 +1526,7 @@ address {
 /* ---------- Modulo preventivo ---------- */
 
 .quote {
+  scroll-margin-top: 5.5rem;
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1542,19 +1548,6 @@ address {
 .quote__head p {
   color: var(--muted);
   font-size: var(--fs-small);
-}
-
-.fieldset {
-  margin: 0 0 2rem;
-  padding: 0;
-  border: 0;
-}
-
-.fieldset legend {
-  margin-bottom: 1.25rem;
-  padding: 0;
-  font-weight: 500;
-  font-size: 1.0625rem;
 }
 
 .fields {
@@ -1579,12 +1572,7 @@ address {
   font-weight: 500;
 }
 
-.req {
-  color: var(--accent);
-}
-
 .input,
-.select,
 .textarea {
   width: 100%;
   min-height: 3rem;
@@ -1598,13 +1586,6 @@ address {
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
-.select {
-  padding-right: 2.5rem;
-  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1A30' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.875rem center / 1rem;
-  appearance: none;
-  cursor: pointer;
-}
-
 .textarea {
   min-height: 8rem;
   resize: vertical;
@@ -1616,13 +1597,11 @@ address {
 }
 
 .input:hover,
-.select:hover,
 .textarea:hover {
   border-color: #c5cfdd;
 }
 
 .input:focus,
-.select:focus,
 .textarea:focus {
   outline: none;
   border-color: var(--accent);
@@ -1630,7 +1609,6 @@ address {
 }
 
 .has-error .input,
-.has-error .select,
 .has-error .textarea {
   border-color: #c0362c;
 }
@@ -1645,50 +1623,165 @@ address {
   display: none;
 }
 
-.segmented {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
+.opt {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
-.segmented label {
+/* Scelte rapide: pillole da toccare al posto dei menu a tendina */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice {
   position: relative;
-  display: grid;
-  gap: 0.125rem;
-  padding: 0.875rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  display: inline-flex;
 }
 
-.segmented label:hover {
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.choice:hover span {
   border-color: #c5cfdd;
 }
 
-.segmented input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
+.choice input:checked + span {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--white);
 }
 
-.segmented strong {
+.choice input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.has-error .choice span {
+  border-color: #c0362c;
+}
+
+/* Passi del modulo */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin-bottom: 1.75rem;
+}
+
+.progress[hidden] {
+  display: none;
+}
+
+.progress li {
+  padding-top: 0.625rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: linear-gradient(var(--line), var(--line)) top / 100% 4px no-repeat;
+  transition: color 0.2s var(--ease);
+}
+
+.progress li.is-done,
+.progress li.is-current {
+  color: var(--ink);
+  background-image: linear-gradient(90deg, var(--brand), var(--road));
+}
+
+.step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.step + .step {
+  margin-top: 2.5rem;
+}
+
+.is-stepped .step + .step {
+  margin-top: 0;
+}
+
+.step__title {
+  padding: 0;
+  font-family: var(--display);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.step__title:focus {
+  outline: none;
+}
+
+.step__n {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: var(--brand);
+  font-family: var(--font);
+  font-size: var(--fs-small);
   font-weight: 500;
 }
 
-.segmented span {
-  color: var(--muted);
-  font-size: var(--fs-small);
+.step__body {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
 }
 
-.segmented label:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--tint);
+.step__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
-.segmented label:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* Senza JavaScript il modulo è tutto visibile: niente Avanti/Indietro */
+.step__actions [data-nav] {
+  display: none;
+}
+
+.is-stepped .step__actions [data-nav] {
+  display: inline-flex;
+}
+
+.is-stepped .step__actions [data-nav="back"] {
+  margin-right: auto;
+}
+
+.step:not(:last-of-type) .step__actions {
+  display: none;
+}
+
+.is-stepped .step .step__actions {
+  display: flex;
 }
 
 .consent {
@@ -1719,22 +1812,6 @@ address {
   width: 1px;
   height: 1px;
   overflow: hidden;
-}
-
-.form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.form-actions p {
-  color: var(--muted);
-  font-size: var(--fs-small);
 }
 
 .button[aria-busy="true"] {
@@ -1819,17 +1896,18 @@ address {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .segmented {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .datalist > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
   }
 
-  .form-actions .button {
-    width: 100%;
+  .step__actions .button {
+    flex: 1 1 auto;
+    padding-inline: 1.25rem;
+  }
+
+  .step__actions [data-nav="back"] {
+    flex: none;
   }
 }
 
@@ -1876,9 +1954,31 @@ address {
     height: 2.5rem;
   }
 
-  /* Apertura: titolo, foto bassa, strumento che la sormonta */
+  /* Apertura: la foto riempie lo schermo da sotto la barra, il titolo sta
+     sul cielo, il riquadro del tragitto si appoggia sul bordo della foto */
+  .hero {
+    --hero-h: clamp(32rem, calc(100svh - 8rem), 40rem);
+  }
+
+  .hero__photo {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    height: var(--hero-h);
+    aspect-ratio: auto;
+    object-position: 58% 100%;
+  }
+
+  .hero::before {
+    display: block;
+    bottom: auto;
+    height: var(--hero-h);
+    background: linear-gradient(180deg, rgb(11 26 48 / 0.9) 0%, rgb(11 26 48 / 0.62) 36%, rgb(11 26 48 / 0) 62%);
+  }
+
   .hero__text {
-    padding: 2rem var(--gutter) 1.75rem;
+    min-height: var(--hero-h);
+    padding: 2.25rem var(--gutter) 4rem;
   }
 
   .hero__title {
@@ -1894,12 +1994,8 @@ address {
     margin-top: 1rem;
   }
 
-  .hero__photo {
-    aspect-ratio: 16 / 9;
-  }
-
   .planner {
-    margin: -2.5rem var(--gutter) 2rem;
+    margin: -3rem var(--gutter) 2rem;
     padding: 1.125rem 1.125rem 1rem;
   }
 
@@ -2070,44 +2166,92 @@ address {
     background-size: 0.75rem;
   }
 
-  /* Pagina servizi: foto piccola accanto al titolo */
-  .stack {
-    gap: 2.5rem;
+  /* Pagina servizi: schede con foto vera che scorrono di lato,
+     con l'indice in alto che segna quella visibile */
+  .section--services {
+    padding-top: 1.5rem;
+  }
+
+  .svc-nav {
+    position: relative;
+    display: flex;
+    gap: 0.375rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .svc-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .svc-nav a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .svc-nav a[aria-current="true"] {
+    background: var(--brand);
+    color: var(--white);
+  }
+
+  .section--services .stack {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .section--services .stack::-webkit-scrollbar {
+    display: none;
   }
 
   .stack > .split {
-    grid-template-columns: 5rem minmax(0, 1fr);
-    gap: 0 1rem;
-    align-items: center;
+    flex: 0 0 88%;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--tint);
+    scroll-snap-align: start;
   }
 
   .stack > .split .split__media {
-    grid-row: span 2;
+    order: 0;
   }
 
   .stack > .split .split__media img {
-    aspect-ratio: 1;
-    border-radius: var(--radius-sm);
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
   }
 
   .stack > .split .split__text {
-    display: contents;
-  }
-
-  .stack > .split .kicker {
-    align-self: end;
-    margin-bottom: 0.25rem;
+    padding: 1.25rem 1.25rem 1.5rem;
   }
 
   .stack > .split h2 {
-    align-self: start;
-    font-size: 1.375rem;
-    line-height: 1.15;
+    font-size: 1.5rem;
+    line-height: 1.12;
   }
 
-  .stack > .split .split__text > p:not(.kicker),
-  .stack > .split .checks {
-    grid-column: 1 / -1;
+  .stack > .split .split__text > p:not(.kicker) {
+    font-size: 0.9375rem;
   }
 
   .stack > .split .checks {
@@ -2301,28 +2445,31 @@ address {
     margin-bottom: 1.25rem;
   }
 
-  .fieldset {
-    margin-bottom: 1.5rem;
-  }
-
-  .fieldset legend {
-    margin-bottom: 0.875rem;
-  }
-
   .fields {
     gap: 1rem;
   }
 
-  .segmented {
-    gap: 0.5rem;
+  /* Il modulo prima dei recapiti: è lì che porta "Richiedi preventivo" */
+  .contact > .quote {
+    order: -1;
   }
 
-  .segmented label {
-    padding: 0.625rem 0.75rem;
+  .step__body {
+    gap: 1.25rem;
+    margin-top: 1.25rem;
   }
 
-  .form-actions {
+  .step__actions {
     margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+
+  .is-stepped .step__actions [data-nav="back"] {
+    margin-right: 0;
+  }
+
+  .choice span {
+    padding-inline: 0.875rem;
   }
 
   .prose h2 {

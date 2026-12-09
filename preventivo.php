@@ -66,10 +66,8 @@ $data = [
     'Telefono'         => oneLine(field('telefono', 40)),
     'Servizio'         => oneLine(field('servizio')),
     'Tipo di merce'    => oneLine(field('merce')),
-    'Tipo di carico'   => oneLine(field('carico')),
     'Ritiro da'        => oneLine(field('origine')),
     'Consegna verso'   => oneLine(field('destinazione')),
-    'Volumi'           => oneLine(field('volumi')),
     'Frequenza'        => oneLine(field('frequenza')),
 ];
 $message = field('messaggio', MAX_LEN);

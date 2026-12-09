@@ -61,6 +61,45 @@
     options.forEach((option) => option.addEventListener("click", () => choose(option)));
   }
 
+  /* ---------- Servizi: indice che segue lo scorrimento laterale (telefono) ---------- */
+
+  const svcNav = document.querySelector(".svc-nav");
+  const svcTrack = document.querySelector(".section--services .stack");
+
+  if (svcNav && svcTrack) {
+    const links = Array.from(svcNav.querySelectorAll("a"));
+    const cards = links.map((a) => document.querySelector(a.getAttribute("href")));
+    const isCarousel = () => svcTrack.scrollWidth > svcTrack.clientWidth + 1;
+
+    const setCurrent = (index) => {
+      links.forEach((a, i) => {
+        if (i === index) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      const link = links[index];
+      svcNav.scrollTo({ left: link.offsetLeft - svcNav.clientWidth / 2 + link.offsetWidth / 2, behavior: "smooth" });
+    };
+
+    links.forEach((a, i) => {
+      a.addEventListener("click", (event) => {
+        if (!isCarousel() || !cards[i]) return;
+        event.preventDefault();
+        const padding = parseFloat(getComputedStyle(svcTrack).scrollPaddingLeft) || 0;
+        svcTrack.scrollTo({ left: cards[i].offsetLeft - padding, behavior: "smooth" });
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && isCarousel()) setCurrent(cards.indexOf(entry.target));
+        });
+      },
+      { root: svcTrack, threshold: 0.6 }
+    );
+    cards.forEach((card) => card && observer.observe(card));
+  }
+
   /* ---------- Form preventivo ---------- */
 
   const form = document.getElementById("quote-form");
@@ -92,6 +131,7 @@
     const v = input.validity;
     if (v.valid) return "";
     if (input.type === "checkbox") return "Serve il consenso per poterti ricontattare.";
+    if (input.type === "radio") return "Sceglietene uno.";
     for (const key of Object.keys(MESSAGES)) if (v[key]) return MESSAGES[key];
     return "Valore non valido.";
   };
@@ -102,20 +142,76 @@
     const message = errorFor(input);
     if (field) field.classList.toggle("has-error", Boolean(message));
     if (box) box.textContent = message;
-    input.setAttribute("aria-invalid", message ? "true" : "false");
+    if (input.type === "radio") {
+      const group = field && field.matches('[role="radiogroup"]') ? field : input;
+      group.setAttribute("aria-invalid", message ? "true" : "false");
+    } else {
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
     return !message;
   };
 
-  const controls = Array.from(
-    form.querySelectorAll("input[required], select[required], textarea[required]")
-  );
+  // Un solo controllo per gruppo di scelte: il primo radio obbligatorio
+  const requiredIn = (root) =>
+    Array.from(root.querySelectorAll("input[required], select[required], textarea[required]"));
+
+  const controls = requiredIn(form);
 
   controls.forEach((input) => {
+    if (input.type === "radio") {
+      form.querySelectorAll(`input[name="${input.name}"]`).forEach((radio) =>
+        radio.addEventListener("change", () => validateField(input))
+      );
+      return;
+    }
     input.addEventListener("blur", () => validateField(input));
     input.addEventListener("input", () => {
       if (input.getAttribute("aria-invalid") === "true") validateField(input);
     });
   });
+
+  /* Passi: con JavaScript si vede un passo alla volta; senza, tutto il modulo */
+
+  const steps = Array.from(form.querySelectorAll("[data-step]"));
+  const progress = document.querySelector(".progress");
+  const quote = form.closest(".quote");
+  let current = 0;
+
+  const showStep = (index, { focus = true } = {}) => {
+    current = index;
+    steps.forEach((step, i) => { step.hidden = i !== index; });
+    if (progress) {
+      Array.from(progress.children).forEach((li, i) => {
+        li.classList.toggle("is-current", i === index);
+        li.classList.toggle("is-done", i < index);
+      });
+    }
+    if (!focus) return;
+    const barHeight = document.querySelector(".bar")?.offsetHeight || 0;
+    if (quote && quote.getBoundingClientRect().top < barHeight) {
+      quote.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    steps[index].querySelector(".step__title").focus({ preventScroll: true });
+  };
+
+  const stepIsValid = (step) => {
+    const invalid = requiredIn(step).filter((input) => !validateField(input));
+    if (invalid.length) invalid[0].focus();
+    return !invalid.length;
+  };
+
+  if (steps.length > 1) {
+    form.classList.add("is-stepped");
+    if (progress) progress.hidden = false;
+    showStep(0, { focus: false });
+
+    form.addEventListener("click", (event) => {
+      const nav = event.target.closest("[data-nav]");
+      if (!nav) return;
+      if (nav.dataset.nav === "back") showStep(Math.max(0, current - 1));
+      if (nav.dataset.nav === "next" && stepIsValid(steps[current])) showStep(current + 1);
+    });
+  }
 
   // Esito dopo un invio senza JavaScript (redirect da preventivo.php)
   const esito = new URLSearchParams(window.location.search).get("esito");
@@ -127,6 +223,8 @@
 
     const invalid = controls.filter((input) => !validateField(input));
     if (invalid.length) {
+      const stepWithError = steps.findIndex((step) => step.contains(invalid[0]));
+      if (form.classList.contains("is-stepped") && stepWithError !== current) showStep(stepWithError);
       invalid[0].focus();
       showStatus("error", "Alcuni campi vanno completati prima dell'invio.");
       return;
@@ -150,6 +248,7 @@
 
       form.reset();
       if (startedAt) startedAt.value = String(Date.now());
+      if (form.classList.contains("is-stepped")) showStep(0, { focus: false });
       showStatus("ok", "Richiesta inviata. Ti ricontatteremo entro 2 giorni lavorativi.");
     } catch (error) {
       showStatus("error", `${error.message} Riprova tra poco o scrivici direttamente via email.`);
