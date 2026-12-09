@@ -1474,6 +1474,66 @@ address {
   color: var(--muted);
 }
 
+.notice--tint {
+  margin-top: 1.25rem;
+  background: var(--tint);
+}
+
+.section--tint .panel {
+  background: var(--white);
+}
+
+/* ---------- Certificazioni ---------- */
+
+.certs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cert {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.cert__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.75rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--brand);
+}
+
+.cert__std {
+  color: var(--brand);
+  font-family: var(--display);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.cert h3 {
+  margin-top: 0.375rem;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+.cert h3 + p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
 /* ---------- Contatti ---------- */
 
 .contact {
@@ -1881,7 +1941,8 @@ address {
     order: 0;
   }
 
-  .tiles {
+  .tiles,
+  .certs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2256,6 +2317,42 @@ address {
 
   .stack > .split .checks {
     margin-bottom: 0;
+  }
+
+  /* Certificazioni: righe compatte, sigillo a sinistra */
+  .certs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .cert {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 1rem 1.125rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .cert__icon {
+    grid-row: span 3;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+  }
+
+  .cert__std {
+    font-size: 1.25rem;
+  }
+
+  .cert h3 {
+    margin-top: 0.125rem;
+    font-size: 0.9375rem;
+  }
+
+  .cert h3 + p {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   /* Riquadri: compatti, regioni su due colonne */
