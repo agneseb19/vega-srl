@@ -2940,66 +2940,125 @@ address {
   font-size: 0.625rem;
 }
 
-/* ---------- Chi siamo: mission e vision, due fasce basse ---------- */
+/* ---------- Chi siamo: mission e vision a scalino ---------- */
 
-.statement {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
+.section.mv {
+  padding-block: clamp(3rem, 6vw, 5rem);
 }
 
-.statement--dark {
+.mv__wrap {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.mv__block {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 52rem);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--radius);
+}
+
+.mv__block--mission {
   background: var(--night);
   color: var(--white);
 }
 
-.statement--light {
+.mv__block--vision {
+  justify-self: end;
   background: var(--tint);
 }
 
-.statement__grid {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr) 15rem;
-  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
-  align-items: center;
-}
-
-.statement__label {
-  align-self: start;
-  padding-top: 0.5rem;
-  color: var(--brand);
+/* La parola grande in filigrana */
+.mv__word {
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.22em;
+  z-index: 0;
   font-family: var(--display);
-  font-size: 1.5rem;
+  font-size: clamp(5rem, 3rem + 7vw, 9.5rem);
   font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(3 64 143 / 0.12);
+  pointer-events: none;
+  user-select: none;
 }
 
-.statement--dark .statement__label {
+.mv__block--mission .mv__word {
+  -webkit-text-stroke-color: rgb(82 216 252 / 0.18);
+}
+
+.mv__block > :not(.mv__word) {
+  position: relative;
+  z-index: 1;
+}
+
+.mv__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.mv__block--mission .mv__label {
   color: var(--signal);
 }
 
-.statement__big {
+.mv__label span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--white);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+.mv__block--mission .mv__label span {
+  background: var(--band);
+  color: var(--brand-deep);
+}
+
+.mv__label em {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.mv__big {
+  max-width: 40rem;
   font-family: var(--display);
   font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem);
   font-weight: 600;
   line-height: 1.2;
 }
 
-.statement__big .band {
+.mv__big .band {
   margin-inline: 0.3em 0.2em;
 }
 
-.statement__sub {
+.mv__sub {
+  max-width: 34rem;
   margin-top: 0.875rem;
   color: var(--muted);
 }
 
-.statement--dark .statement__sub {
+.mv__block--mission .mv__sub {
   color: var(--night-muted);
-}
-
-.statement__img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 60rem) {
@@ -3025,13 +3084,6 @@ address {
     padding-left: 0;
   }
 
-  .statement__grid {
-    grid-template-columns: 7rem minmax(0, 1fr);
-  }
-
-  .statement__img {
-    display: none;
-  }
 }
 
 @media (max-width: 40rem) {
@@ -3130,21 +3182,25 @@ address {
     border-radius: var(--radius-sm);
   }
 
-  .statement__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+  .mv__wrap {
+    gap: 0.5rem;
   }
 
-  .statement__label {
-    padding: 0;
-    font-size: 1.125rem;
+  .mv__block {
+    padding: 1.375rem 1.25rem 1.5rem;
+    border-radius: var(--radius-sm);
   }
 
-  .statement__big {
-    font-size: 1.5rem;
+  .mv__label {
+    margin-bottom: 0.875rem;
+    font-size: 0.75rem;
   }
 
-  .statement__sub {
+  .mv__big {
+    font-size: 1.375rem;
+  }
+
+  .mv__sub {
     font-size: 0.9375rem;
   }
 }
