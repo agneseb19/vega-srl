@@ -1036,61 +1036,6 @@ address {
   color: var(--muted);
 }
 
-/* ---------- In breve ---------- */
-
-.facts {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: 3rem clamp(3rem, 6vw, 6rem);
-  align-items: center;
-}
-
-.facts__intro h2 {
-  font-size: var(--fs-h2);
-}
-
-.facts__intro p {
-  max-width: 28rem;
-  margin-top: 1.5rem;
-  color: var(--muted);
-  font-size: var(--fs-lead);
-  line-height: 1.55;
-}
-
-.facts__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.fact {
-  display: flex;
-  flex-direction: column;
-  padding: 1.75rem 1.5rem;
-  border-radius: var(--radius);
-  background: var(--white);
-}
-
-.fact__n {
-  order: -1;
-  margin-bottom: 1.25rem;
-  color: var(--brand);
-  font-family: var(--display);
-  font-size: clamp(2.5rem, 1.8rem + 1.6vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1;
-}
-
-.fact dt {
-  font-weight: 500;
-}
-
-.fact dd:last-child {
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
 /* ---------- Footer ---------- */
 
 .footer {
@@ -1236,10 +1181,6 @@ address {
     width: calc(100% - 2 * var(--gutter));
     max-width: 32rem;
     margin: -4.5rem var(--gutter) 2.5rem;
-  }
-
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
   }
 
 
@@ -1551,14 +1492,8 @@ address {
   background: var(--white);
 }
 
-.cert__icon {
-  width: 2.75rem;
-  height: 2.75rem;
+.cert .seal {
   margin-bottom: 1.75rem;
-  padding: 0.5rem;
-  border-radius: 50%;
-  background: var(--sky);
-  color: var(--brand);
 }
 
 .cert__std {
@@ -2294,40 +2229,6 @@ address {
     width: 100%;
   }
 
-  /* In breve: quattro numeri in una griglia 2×2 compatta */
-  .facts {
-    gap: 1.75rem;
-  }
-
-  .facts__intro p {
-    margin-top: 1rem;
-    font-size: 1rem;
-  }
-
-  .facts__list {
-    gap: 0.5rem;
-  }
-
-  .fact {
-    padding: 1rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .fact__n {
-    margin-bottom: 0.5rem;
-    font-size: 2rem;
-  }
-
-  .fact dt {
-    font-size: 0.9375rem;
-    line-height: 1.3;
-  }
-
-  .fact dd:last-child {
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-
   /* Come lavoriamo: elenco numerato, numero accanto al testo */
   .steps {
     gap: 0;
@@ -2486,17 +2387,16 @@ address {
 
   .cert {
     display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-columns: 5.25rem minmax(0, 1fr);
     column-gap: 1rem;
     padding: 1rem 1.125rem;
     border-radius: var(--radius-sm);
   }
 
-  .cert__icon {
+  .cert .seal {
     grid-row: span 3;
-    width: 2.5rem;
-    height: 2.5rem;
     margin: 0;
+    font-size: 0.75rem;
   }
 
   .cert__std {
@@ -2726,52 +2626,6 @@ address {
   }
 }
 
-/* ---------- Perché scegliere Vega ---------- */
-
-.why {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.why__item {
-  padding: 1.75rem 1.5rem 2rem;
-  background: var(--white);
-  border-radius: var(--radius);
-}
-
-.section:not(.section--tint) .why__item {
-  background: var(--tint);
-}
-
-.why__icon {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: 1.5rem;
-  border-radius: 0.75rem;
-  background: var(--brand);
-  color: var(--white);
-}
-
-.why__icon svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.why__item h3 {
-  font-size: 1.1875rem;
-  line-height: 1.2;
-}
-
-.why__item p {
-  margin-top: 0.5rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
 /* ---------- A chi ci rivolgiamo ---------- */
 
 .sectors {
@@ -2811,48 +2665,6 @@ address {
   padding-top: 0;
 }
 
-/* ---------- Mission e vision ---------- */
-
-.mv {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.mv__item {
-  padding: clamp(1.75rem, 3.5vw, 3rem);
-  background: var(--white);
-  border-radius: var(--radius);
-}
-
-.mv__item--dark {
-  background: var(--night);
-  color: var(--white);
-}
-
-.mv__tag {
-  margin-bottom: 1.25rem;
-  color: var(--brand);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.mv__item--dark .mv__tag {
-  color: var(--signal);
-}
-
-.mv__text {
-  font-family: var(--display);
-  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
-  line-height: 1.25;
-}
-
-.mv__values {
-  margin-top: 1.25rem;
-}
-
 /* Riquadri con titolo di sezione (partner, esperienza) */
 .notice .kicker {
   margin-bottom: 0.875rem;
@@ -2867,57 +2679,12 @@ address {
 }
 
 @media (max-width: 60rem) {
-  .why {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .mv {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .sectors {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 40rem) {
-  /* Telefono: icona a sinistra, testo accanto, righe compatte */
-  .why {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-  }
-
-  .why__item {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0.25rem 1rem;
-    padding: 1rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .why__icon {
-    grid-row: span 2;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin: 0;
-    border-radius: 0.625rem;
-  }
-
-  .why__icon svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  .why__item h3 {
-    font-size: 1.0625rem;
-  }
-
-  .why__item p {
-    margin-top: 0;
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-
   .sectors {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
@@ -2938,29 +2705,456 @@ address {
     border-radius: 0.5rem;
   }
 
-  .mv {
-    gap: 0.5rem;
+  .partner {
+    margin-top: 2.5rem;
+  }
+}
+
+/* ---------- Bollini delle certificazioni ---------- */
+
+.seal {
+  display: inline-grid;
+  place-items: center;
+  align-content: center;
+  width: 6em;
+  height: 6em;
+  flex: none;
+  border: 0.14em solid var(--brand);
+  border-radius: 50%;
+  outline: 0.06em solid var(--brand);
+  outline-offset: 0.3em;
+  margin: 0.36em;
+  color: var(--brand);
+  font-size: 0.875rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.seal__top {
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.seal__num {
+  margin-block: 0.18em 0.14em;
+  font-family: var(--display);
+  font-size: 1.45em;
+  font-weight: 600;
+}
+
+.seal__year {
+  padding: 0.2em 0.5em;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--white);
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.seal--lg {
+  font-size: 1rem;
+}
+
+/* ---------- Etichette dei valori ---------- */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 1rem;
+}
+
+.tags li {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ---------- Home: perché scegliere Vega (sezione scura) ---------- */
+
+.choose {
+  background: var(--night);
+  color: var(--white);
+}
+
+.choose__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem clamp(3rem, 6vw, 6rem);
+}
+
+.choose__intro h2 {
+  font-size: var(--fs-h2);
+}
+
+.choose__intro h2 .band {
+  margin-inline: 0.3em 0.2em;
+}
+
+.choose__intro > p:not(.kicker) {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  color: var(--night-muted);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.choose__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+  margin-top: 2.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.choose__stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.choose__stats dd {
+  order: -1;
+  margin-bottom: 0.375rem;
+  color: var(--signal);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 1.8rem + 1.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.choose__stats dt {
+  color: var(--night-muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.choose__list {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.choose__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--radius);
+  background: var(--night-soft);
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease-out);
+}
+
+.choose__item:hover {
+  border-color: rgb(82 216 252 / 0.5);
+  transform: translateX(4px);
+}
+
+.choose__n {
+  min-width: 1.6em;
+  color: var(--signal);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.choose__item h3 {
+  font-size: 1.3125rem;
+}
+
+.choose__item p {
+  margin-top: 0.375rem;
+  color: var(--night-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.choose .tags {
+  margin-top: 0.875rem;
+}
+
+.choose .tags li {
+  background: rgb(82 216 252 / 0.12);
+  color: var(--signal);
+}
+
+/* ---------- Chi siamo: quattro garanzie ---------- */
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pillar {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.pillar:first-child {
+  background: var(--brand);
+  color: var(--white);
+}
+
+.pillar__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 2rem;
+  border-radius: 1rem;
+  background: var(--brand);
+  color: var(--white);
+}
+
+.pillar:first-child .pillar__icon {
+  background: var(--band);
+  color: var(--brand-deep);
+}
+
+.pillar__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.pillar h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.15;
+}
+
+.pillar p {
+  max-width: 30rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.pillar:first-child p {
+  color: rgb(255 255 255 / 0.82);
+}
+
+.pillar .tags li {
+  background: var(--white);
+}
+
+.pillar:first-child .tags li {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--white);
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: 1.25rem;
+  padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.trust__label {
+  max-width: 12rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.trust__seals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.trust .seal {
+  font-size: 0.75rem;
+}
+
+/* ---------- Chi siamo: mission e vision ---------- */
+
+.statement {
+  padding-block: var(--section);
+}
+
+.statement--dark {
+  background: var(--night);
+  color: var(--white);
+}
+
+.statement--light {
+  background: var(--tint);
+}
+
+.statement__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.statement__grid--reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+
+.statement__grid--reverse .statement__media {
+  order: -1;
+}
+
+.statement__big {
+  font-family: var(--display);
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.statement__big .band {
+  margin-inline: 0.3em 0.2em;
+}
+
+.statement__sub {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.statement--dark .statement__sub {
+  color: var(--night-muted);
+}
+
+.statement__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 60rem) {
+  .choose__grid,
+  .statement__grid,
+  .statement__grid--reverse {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .mv__item {
-    padding: 1.5rem 1.25rem;
+  .statement__grid--reverse .statement__media {
+    order: 0;
+  }
+
+  .statement__media img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 40rem) {
+  .choose__stats {
+    gap: 1.25rem 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+  }
+
+  .choose__stats dd {
+    font-size: 2.25rem;
+  }
+
+  .choose__stats dt {
+    font-size: 0.8125rem;
+  }
+
+  .choose__item {
+    gap: 0.875rem;
+    padding: 1.125rem;
     border-radius: var(--radius-sm);
   }
 
-  .mv__tag {
-    margin-bottom: 0.75rem;
+  .choose__item:hover {
+    transform: none;
   }
 
-  .mv__text {
-    font-size: 1.25rem;
+  .choose__n {
+    font-size: 1rem;
   }
 
-  .mv__values {
+  .choose__item h3 {
+    font-size: 1.125rem;
+  }
+
+  .choose__item p {
+    font-size: 0.875rem;
+  }
+
+  .tags li {
+    font-size: 0.75rem;
+  }
+
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .pillar {
+    padding: 1.375rem 1.25rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .pillar__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0.75rem;
+  }
+
+  .pillar__icon svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .pillar h3 {
+    font-size: 1.375rem;
+  }
+
+  .pillar p {
+    font-size: 0.9375rem;
+  }
+
+  .trust {
     margin-top: 0.5rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
   }
 
-  .partner {
-    margin-top: 2.5rem;
+  .trust__label {
+    max-width: none;
+    font-size: 1.0625rem;
+  }
+
+  .trust__seals {
+    gap: 0.25rem;
+  }
+
+  .trust .seal {
+    font-size: 0.6875rem;
+  }
+
+  .statement__big {
+    font-size: 1.875rem;
+  }
+
+  .statement__sub {
+    margin-top: 1.25rem;
+    font-size: 1rem;
   }
 }
 
