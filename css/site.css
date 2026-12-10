@@ -2757,147 +2757,117 @@ address {
   font-size: 1rem;
 }
 
-/* ---------- Etichette dei valori ---------- */
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-top: 1rem;
-}
-
-.tags li {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--sky);
-  color: var(--brand);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-/* ---------- Home: perché scegliere Vega (sezione scura) ---------- */
+/* ---------- Home: perché scegliere Vega (fascia scura a colonne) ---------- */
 
 .choose {
+  padding-block: clamp(3.5rem, 6vw, 5rem);
   background: var(--night);
   color: var(--white);
 }
 
-.choose__grid {
+.choose__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.choose__head h2 {
+  max-width: 40rem;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+}
+
+.choose__head .kicker {
+  margin-bottom: 1rem;
+}
+
+.choose__list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 3rem clamp(3rem, 6vw, 6rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid rgb(255 255 255 / 0.14);
 }
 
-.choose__intro h2 {
-  font-size: var(--fs-h2);
+.choose__item {
+  padding: 1.75rem 1.5rem 1.75rem 0;
 }
 
-.choose__intro h2 .band {
-  margin-inline: 0.3em 0.2em;
+.choose__item + .choose__item {
+  padding-left: 1.5rem;
+  border-left: 1px solid rgb(255 255 255 / 0.14);
 }
 
-.choose__intro > p:not(.kicker) {
-  max-width: 30rem;
-  margin-top: 1.5rem;
+.choose__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 0.625rem;
+  background: rgb(82 216 252 / 0.14);
+  color: var(--signal);
+}
+
+.choose__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.choose__item h3 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.choose__item p {
+  margin-top: 0.5rem;
   color: var(--night-muted);
-  font-size: var(--fs-lead);
-  line-height: 1.55;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .choose__stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 1.5rem;
-  margin-top: 2.75rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgb(255 255 255 / 0.14);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 0;
+  padding-top: 1.5rem;
+}
+
+.choose__stats div + div {
+  padding-left: 1.5rem;
 }
 
 .choose__stats div {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  gap: 0.625rem;
 }
 
 .choose__stats dd {
   order: -1;
-  margin-bottom: 0.375rem;
   color: var(--signal);
   font-family: var(--display);
-  font-size: clamp(2.5rem, 1.8rem + 1.6vw, 3.5rem);
+  font-size: 2rem;
   font-weight: 600;
   line-height: 1;
 }
 
 .choose__stats dt {
   color: var(--night-muted);
-  font-size: 0.9375rem;
-  line-height: 1.4;
+  font-size: 0.875rem;
+  line-height: 1.35;
 }
 
-.choose__list {
-  display: grid;
-  gap: 0.75rem;
-  align-content: start;
-}
-
-.choose__item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.25rem;
-  padding: 1.5rem 1.75rem;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: var(--radius);
-  background: var(--night-soft);
-  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease-out);
-}
-
-.choose__item:hover {
-  border-color: rgb(82 216 252 / 0.5);
-  transform: translateX(4px);
-}
-
-.choose__n {
-  min-width: 1.6em;
-  color: var(--signal);
-  font-family: var(--display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.choose__item h3 {
-  font-size: 1.3125rem;
-}
-
-.choose__item p {
-  margin-top: 0.375rem;
-  color: var(--night-muted);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.choose .tags {
-  margin-top: 0.875rem;
-}
-
-.choose .tags li {
-  background: rgb(82 216 252 / 0.12);
-  color: var(--signal);
-}
-
-/* ---------- Chi siamo: quattro garanzie ---------- */
+/* ---------- Chi siamo: quattro garanzie in una riga ---------- */
 
 .pillars {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .pillar {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.75rem, 3vw, 2.5rem);
+  padding: 1.5rem 1.375rem;
   border-radius: var(--radius);
   background: var(--tint);
 }
@@ -2910,10 +2880,10 @@ address {
 .pillar__icon {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-bottom: 2rem;
-  border-radius: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.25rem;
+  border-radius: 0.75rem;
   background: var(--brand);
   color: var(--white);
 }
@@ -2924,32 +2894,24 @@ address {
 }
 
 .pillar__icon svg {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .pillar h3 {
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  line-height: 1.15;
+  font-size: 1.1875rem;
+  line-height: 1.2;
 }
 
 .pillar p {
-  max-width: 30rem;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .pillar:first-child p {
   color: rgb(255 255 255 / 0.82);
-}
-
-.pillar .tags li {
-  background: var(--white);
-}
-
-.pillar:first-child .tags li {
-  background: rgb(255 255 255 / 0.14);
-  color: var(--white);
 }
 
 .trust {
@@ -2957,34 +2919,31 @@ address {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem 2rem;
-  margin-top: 1.25rem;
-  padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  gap: 1rem 2rem;
+  margin-top: 1rem;
+  padding: 1rem 1.5rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
 .trust__label {
-  max-width: 12rem;
-  font-family: var(--display);
-  font-size: 1.25rem;
-  line-height: 1.2;
+  font-weight: 500;
 }
 
 .trust__seals {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0.25rem 0.75rem;
 }
 
 .trust .seal {
-  font-size: 0.75rem;
+  font-size: 0.625rem;
 }
 
-/* ---------- Chi siamo: mission e vision ---------- */
+/* ---------- Chi siamo: mission e vision, due fasce basse ---------- */
 
 .statement {
-  padding-block: var(--section);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
 .statement--dark {
@@ -2998,25 +2957,29 @@ address {
 
 .statement__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 3rem clamp(3rem, 6vw, 6rem);
+  grid-template-columns: 9rem minmax(0, 1fr) 15rem;
+  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
   align-items: center;
 }
 
-.statement__grid--reverse {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+.statement__label {
+  align-self: start;
+  padding-top: 0.5rem;
+  color: var(--brand);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
-.statement__grid--reverse .statement__media {
-  order: -1;
+.statement--dark .statement__label {
+  color: var(--signal);
 }
 
 .statement__big {
   font-family: var(--display);
-  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.5rem);
+  font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem);
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .statement__big .band {
@@ -3024,79 +2987,112 @@ address {
 }
 
 .statement__sub {
-  max-width: 34rem;
-  margin-top: 1.75rem;
+  margin-top: 0.875rem;
   color: var(--muted);
-  font-size: var(--fs-lead);
-  line-height: 1.55;
 }
 
 .statement--dark .statement__sub {
   color: var(--night-muted);
 }
 
-.statement__media img {
+.statement__img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 60rem) {
-  .choose__grid,
-  .statement__grid,
-  .statement__grid--reverse {
-    grid-template-columns: minmax(0, 1fr);
+  .choose__list,
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .statement__grid--reverse .statement__media {
-    order: 0;
+  .choose__item:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .statement__media img {
-    aspect-ratio: 16 / 10;
+  .choose__item:nth-child(n + 3) {
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .choose__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .choose__stats div:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .statement__grid {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+
+  .statement__img {
+    display: none;
   }
 }
 
 @media (max-width: 40rem) {
+  .choose__head {
+    margin-bottom: 1.5rem;
+  }
+
+  .choose__head h2 {
+    font-size: 1.625rem;
+  }
+
+  .choose__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choose__item,
+  .choose__item + .choose__item,
+  .choose__item:nth-child(3) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.125rem 0.875rem;
+    padding: 1rem 0;
+    border-left: 0;
+  }
+
+  .choose__item + .choose__item {
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .choose__icon {
+    grid-row: span 2;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+  }
+
+  .choose__item h3 {
+    font-size: 1rem;
+  }
+
+  .choose__item p {
+    margin-top: 0;
+    font-size: 0.875rem;
+  }
+
   .choose__stats {
-    gap: 1.25rem 1rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
+    gap: 0.75rem 0;
+    padding-top: 1rem;
+  }
+
+  .choose__stats div {
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
   .choose__stats dd {
-    font-size: 2.25rem;
+    font-size: 1.5rem;
   }
 
   .choose__stats dt {
     font-size: 0.8125rem;
-  }
-
-  .choose__item {
-    gap: 0.875rem;
-    padding: 1.125rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .choose__item:hover {
-    transform: none;
-  }
-
-  .choose__n {
-    font-size: 1rem;
-  }
-
-  .choose__item h3 {
-    font-size: 1.125rem;
-  }
-
-  .choose__item p {
-    font-size: 0.875rem;
-  }
-
-  .tags li {
-    font-size: 0.75rem;
   }
 
   .pillars {
@@ -3105,56 +3101,51 @@ address {
   }
 
   .pillar {
-    padding: 1.375rem 1.25rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 0.875rem;
+    padding: 1rem;
     border-radius: var(--radius-sm);
   }
 
   .pillar__icon {
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-bottom: 1.25rem;
-    border-radius: 0.75rem;
-  }
-
-  .pillar__icon svg {
-    width: 1.375rem;
-    height: 1.375rem;
+    grid-row: span 3;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
   }
 
   .pillar h3 {
-    font-size: 1.375rem;
+    font-size: 1.0625rem;
   }
 
   .pillar p {
-    font-size: 0.9375rem;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
   }
 
   .trust {
     margin-top: 0.5rem;
-    padding: 1.25rem;
+    padding: 1rem;
     border-radius: var(--radius-sm);
   }
 
-  .trust__label {
-    max-width: none;
-    font-size: 1.0625rem;
+  .statement__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
   }
 
-  .trust__seals {
-    gap: 0.25rem;
-  }
-
-  .trust .seal {
-    font-size: 0.6875rem;
+  .statement__label {
+    padding: 0;
+    font-size: 1.125rem;
   }
 
   .statement__big {
-    font-size: 1.875rem;
+    font-size: 1.5rem;
   }
 
   .statement__sub {
-    margin-top: 1.25rem;
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 }
 
