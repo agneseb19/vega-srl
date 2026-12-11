@@ -1505,14 +1505,33 @@ address {
   font-size: var(--fs-h3);
 }
 
+/* Invito: riquadro blu del marchio con la freccia Vega, testo chiaro e un'azione */
 .notice {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.5rem 3rem;
-  align-items: center;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--white);
+  gap: 1.75rem 3rem;
+  align-items: end;
+  padding: clamp(1.75rem, 4vw, 3rem);
   border-radius: var(--radius);
+  background:
+    radial-gradient(36rem 18rem at 100% 0%, rgb(82 216 252 / 0.24), transparent 65%),
+    var(--brand);
+  color: var(--white);
+}
+
+.notice::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -0.75rem;
+  right: -1.5rem;
+  width: clamp(11rem, 24vw, 17rem);
+  aspect-ratio: 560 / 320;
+  background: url("../assets/img/freccia-vega.svg") no-repeat center / contain;
+  opacity: 0.22;
 }
 
 .notice h3 {
@@ -1521,13 +1540,16 @@ address {
 
 .notice p {
   max-width: 38rem;
-  margin-top: 0.5rem;
-  color: var(--muted);
+  margin-top: 0.625rem;
+  color: rgb(255 255 255 / 0.82);
+}
+
+.notice .button {
+  white-space: nowrap;
 }
 
 .notice--tint {
   margin-top: 1.25rem;
-  background: var(--tint);
 }
 
 .section--tint .panel {
@@ -2107,17 +2129,17 @@ address {
 
 @media (max-width: 40rem) {
   :root {
-    --fs-body: 1rem;
-    --fs-lead: 1.0625rem;
-    --fs-h2: 1.875rem;
-    --fs-h3: 1.125rem;
+    --fs-body: 1.0625rem;
+    --fs-lead: 1.125rem;
+    --fs-h2: 2rem;
+    --fs-h3: 1.25rem;
     --section: 3.25rem;
     --radius: 1rem;
   }
 
   .kicker {
     margin-bottom: 0.75rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .section__head {
@@ -2126,7 +2148,7 @@ address {
   }
 
   .section__head > p {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .section__more {
@@ -2266,19 +2288,68 @@ address {
     margin: 0.5rem 0 0.875rem;
   }
 
-  /* Servizi in home: una riga per servizio */
+  /* Servizi in home: card grandi da scorrere col dito, la successiva si intravede */
   .services {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .services::-webkit-scrollbar {
+    display: none;
   }
 
   .card,
   .card--wide,
   .card:last-child {
-    grid-column: auto;
-    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-    gap: 1rem;
-    padding: 0.75rem;
+    display: flex;
+    flex: 0 0 84%;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    scroll-snap-align: start;
+  }
+
+  .card img,
+  .card--wide img,
+  .card:last-child img {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+
+  .card__body {
+    padding: 1.125rem 1.25rem 1.375rem;
+  }
+
+  .card h3 {
+    font-size: 1.3125rem;
+    line-height: 1.2;
+  }
+
+  .card .card__tag {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .card__go,
+  .card:hover .card__go {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.625rem;
+    background: var(--white);
+    color: var(--brand);
+    box-shadow: 0 4px 14px rgb(11 26 48 / 0.18);
+    transform: none;
   }
 
   .services__all {
@@ -2309,7 +2380,7 @@ address {
 
   .steps p {
     margin-top: 0.25rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   /* Due colonne testo/foto: foto bassa sopra il testo */
@@ -2341,7 +2412,7 @@ address {
   .checks {
     gap: 0.5rem;
     margin: 1.25rem 0 1.5rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .checks li {
@@ -2383,7 +2454,7 @@ address {
     border-radius: 999px;
     background: var(--tint);
     color: var(--ink);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
     text-decoration: none;
     transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -2440,7 +2511,7 @@ address {
   }
 
   .stack > .split .split__text > p:not(.kicker) {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .stack > .split .checks {
@@ -2464,7 +2535,7 @@ address {
   .cert .seal {
     grid-row: span 3;
     margin: 0;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 
   .cert__std {
@@ -2473,12 +2544,12 @@ address {
 
   .cert h3 {
     margin-top: 0.125rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .cert h3 + p {
     margin-top: 0.375rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
 
@@ -2499,12 +2570,12 @@ address {
   .tiles__tag {
     margin-bottom: 0.625rem;
     padding: 0.25rem 0.625rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .tiles p {
     margin-top: 0.25rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   /* Domande */
@@ -2529,7 +2600,7 @@ address {
 
   .faq details p {
     padding-bottom: 1.125rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   /* Footer: una colonna per la call to action, recapiti affiancati */
@@ -2578,7 +2649,7 @@ address {
   .footer__legal {
     margin-top: 2.25rem;
     padding-top: 1.25rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .footer__name {
@@ -2625,12 +2696,25 @@ address {
   }
 
   .notice {
-    gap: 1.25rem;
-    padding: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+
+  .notice::after {
+    width: 9.5rem;
+    top: -0.5rem;
+    right: -1.75rem;
+  }
+
+  .notice h2,
+  .notice h3 {
+    max-width: 15em;
   }
 
   .notice .button {
     width: 100%;
+    justify-content: center;
   }
 
   /* Contatti: recapiti in due colonne, modulo senza cornice */
@@ -2648,7 +2732,7 @@ address {
   }
 
   .reach__value {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     overflow-wrap: normal;
   }
 
@@ -2763,7 +2847,7 @@ address {
     align-items: center;
     gap: 0.625rem;
     padding: 0.5rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .sectors__icon {
@@ -3113,7 +3197,7 @@ address {
   }
 
   .mv__sub {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 }
 
@@ -3167,14 +3251,14 @@ address {
 
   .choose__item h3,
   .pillar h3 {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     letter-spacing: -0.01em;
   }
 
   .choose__item p,
   .pillar p {
     margin-top: 0.375rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     line-height: 1.45;
   }
 
@@ -3193,7 +3277,7 @@ address {
   }
 
   .choose__stats dt {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .trust {
