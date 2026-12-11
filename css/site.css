@@ -3427,6 +3427,94 @@ address {
   }
 }
 
+/* ---------- Telefono: misure minime di lettura ----------
+   Testo da leggere almeno 16px, note e didascalie almeno 14-15px.
+   Sta in fondo perché vale su tutto, anche sulle regole ereditate dal tablet */
+
+@media (max-width: 40rem) {
+  .kicker,
+  .notice .kicker {
+    font-size: 0.9375rem;
+  }
+
+  .breadcrumb {
+    font-size: 0.9375rem;
+  }
+
+  /* Perché scegliere Vega, home e chi siamo: due colonne con testo leggibile */
+  .choose__item,
+  .pillar {
+    padding: 1.125rem 0.875rem 1.25rem;
+  }
+
+  .choose__item h3,
+  .pillar h3 {
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .choose__item p,
+  .pillar p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .choose__stats dt {
+    font-size: 0.9375rem;
+  }
+
+  .card:first-child .card__tag {
+    font-size: 1rem;
+  }
+
+  .planner__option,
+  .planner__note {
+    font-size: 0.9375rem;
+  }
+
+  .cert h3 + p,
+  .tiles p {
+    font-size: 1rem;
+  }
+
+  /* Contatti */
+  .reach__label,
+  .progress li,
+  .opt {
+    font-size: 0.875rem;
+  }
+
+  .reach__hours,
+  .reach__soft,
+  .quote__head p,
+  .step__n {
+    font-size: 0.9375rem;
+  }
+
+  .field > label,
+  .field .label,
+  .choice span,
+  .consent {
+    font-size: 1rem;
+  }
+
+  /* Footer */
+  .footer__cta p,
+  .footer__brand p,
+  .footer__title,
+  .footer ul a,
+  .footer address,
+  .footer address + p {
+    font-size: 1rem;
+  }
+
+  .footer__legal {
+    font-size: 0.9375rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
