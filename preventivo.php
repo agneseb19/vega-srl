@@ -18,10 +18,6 @@ const MAX_LEN      = 3000;
 const MAX_BODY     = 20000;                                // byte massimi della richiesta
 const MAX_LINKS    = 2;                                    // link ammessi nel messaggio
 
-// Limite di invii per indirizzo IP (finestra in secondi => invii massimi)
-const RATE_LIMITS  = [600 => 3, 86400 => 10];
-// Cartella dei contatori: fuori da public_html se possibile (vedi rateLimitDir)
-const RATE_DIR     = 'vega-preventivo-limiti';
 
 // Valori ammessi per le scelte del modulo (devono coincidere con contatti.html)
 const ALLOWED = [
@@ -141,69 +137,8 @@ if (preg_match_all($linkPattern, $message) > MAX_LINKS) {
     respond(true, 'Richiesta inviata.');
 }
 
-// ---- Limite di invii per indirizzo IP -------------------------------------
-/** Cartella dei contatori: accanto a public_html se scrivibile, altrimenti la temp di sistema. */
-function rateLimitDir(): ?string
-{
-    foreach ([dirname(__DIR__), sys_get_temp_dir()] as $base) {
-        $dir = rtrim($base, '/') . '/' . RATE_DIR;
-        if (is_dir($dir) || (is_writable($base) && @mkdir($dir, 0700))) {
-            return is_writable($dir) ? $dir : null;
-        }
-    }
-    return null;
-}
-
-/**
- * Registra l'invio e dice se l'IP ha superato i limiti.
- * Salva solo un'impronta (hash) dell'IP e gli orari degli invii, mai i dati del modulo.
- */
-function rateLimited(string $ip): bool
-{
-    $dir = rateLimitDir();
-    if ($dir === null) {
-        error_log('[preventivo] cartella del limite di invii non scrivibile');
-        return false;   // meglio ricevere una richiesta in più che perderne una vera
-    }
-
-    $now    = time();
-    $window = max(array_keys(RATE_LIMITS));
-    $file   = $dir . '/' . hash('sha256', $ip . '|' . __FILE__) . '.json';
-
-    $handle = @fopen($file, 'c+');
-    if ($handle === false) {
-        return false;
-    }
-    flock($handle, LOCK_EX);
-    $stamps = json_decode((string) stream_get_contents($handle), true);
-    $stamps = array_values(array_filter(is_array($stamps) ? $stamps : [], fn ($t) => is_int($t) && $t > $now - $window));
-
-    $blocked = false;
-    foreach (RATE_LIMITS as $seconds => $max) {
-        $recent = count(array_filter($stamps, fn ($t) => $t > $now - $seconds));
-        if ($recent >= $max) {
-            $blocked = true;
-        }
-    }
-    if (!$blocked) {
-        $stamps[] = $now;
-    }
-
-    ftruncate($handle, 0);
-    rewind($handle);
-    fwrite($handle, json_encode($stamps));
-    flock($handle, LOCK_UN);
-    fclose($handle);
-
-    // Cancella le impronte più vecchie della finestra più lunga (24 ore): lo dichiara l'informativa privacy
-    foreach (glob($dir . '/*.json') ?: [] as $old) {
-        if (filemtime($old) < $now - $window) {
-            @unlink($old);
-        }
-    }
-
-    return $blocked;
-}
+// ---- Limite di invii per indirizzo IP (lib/limite-invii.php) ----------
+require __DIR__ . '/lib/limite-invii.php';
 
 if (rateLimited((string) ($_SERVER['REMOTE_ADDR'] ?? ''))) {
     respond(false, 'Troppe richieste in poco tempo.', 429);

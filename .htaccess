@@ -39,6 +39,8 @@ ErrorDocument 404 /404.html
   RewriteRule (^|/)\. - [R=404,L]
   # Materiale di lavoro, se mai caricato per errore
   RewriteRule ^(materiale-cliente|\.taste-skill|node_modules)(/|$) - [R=404,L]
+  # Codice PHP interno: usato solo dal modulo e dal cron, mai dal browser
+  RewriteRule ^(lib|cron)(/|$) - [R=404,L]
 </IfModule>
 
 # Estensioni di sviluppo, backup e documenti interni
