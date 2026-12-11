@@ -2694,12 +2694,26 @@ address {
     width: 11rem;
   }
 
-  /* Intestazione delle pagine interne: senza freccia, bassa */
+  /* Intestazione delle pagine interne: bassa, con la freccia piccola e attenuata dietro al testo */
   .page-hero {
+    isolation: isolate;
     padding-block: 1.75rem 2.25rem;
     background:
       radial-gradient(30rem 20rem at 100% 0%, rgb(3 64 143 / 0.55), transparent 70%),
       var(--night);
+  }
+
+  .page-hero::after {
+    content: "";
+    position: absolute;
+    right: -1.5rem;
+    bottom: -0.75rem;
+    z-index: -1;
+    width: 10.5rem;
+    aspect-ratio: 560 / 320;
+    background: url("../assets/img/freccia-vega.svg") no-repeat center / contain;
+    opacity: 0.4;
+    pointer-events: none;
   }
 
   .breadcrumb {
