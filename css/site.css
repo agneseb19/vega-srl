@@ -3347,19 +3347,57 @@ address {
     font-size: 0.875rem;
   }
 
+  /* Card sottile: scritta e link su una riga, sotto i bollini distribuiti su tutta la larghezza */
   .trust {
-    margin-top: 0.5rem;
-    padding: 1rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 2rem;
+    padding: 0.75rem 0.875rem 0.625rem 1rem;
     border-radius: var(--radius-sm);
   }
 
-  /* I quattro bollini su una riga anche a 360px */
+  .trust__label {
+    font-size: 0.9375rem;
+  }
+
+  /* Il link diventa un bottone tondo con la freccia; il testo resta per gli screen reader
+     e l'area cliccabile copre tutta la card */
+  .trust .link {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--tint);
+    font-size: 0;
+  }
+
+  .trust .link span {
+    font-size: 1rem;
+    line-height: 1;
+    transform: translateY(-0.05em);
+  }
+
+  .trust .link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-sm);
+  }
+
   .trust__seals {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: nowrap;
+    justify-content: space-between;
     gap: 0;
   }
 
   .trust .seal {
-    font-size: 0.5625rem;
+    font-size: 0.5rem;
   }
 
 }
