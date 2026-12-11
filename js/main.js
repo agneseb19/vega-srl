@@ -130,7 +130,6 @@
   const errorFor = (input) => {
     const v = input.validity;
     if (v.valid) return "";
-    if (input.type === "checkbox") return "Serve il consenso per poterti ricontattare.";
     if (input.type === "radio") return "Sceglietene uno.";
     for (const key of Object.keys(MESSAGES)) if (v[key]) return MESSAGES[key];
     return "Valore non valido.";

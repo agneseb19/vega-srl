@@ -108,7 +108,6 @@ $data = [
     'Frequenza'        => oneLine(field('frequenza')),
 ];
 $message = field('messaggio', MAX_LEN);
-$privacy = ($_POST['privacy'] ?? '') === '1';
 
 // ---- Validazione ----------------------------------------------------------
 $required = ['Azienda', 'Referente', 'Email', 'Servizio', 'Tipo di merce'];
@@ -119,9 +118,6 @@ foreach ($required as $key) {
 }
 if (!filter_var($data['Email'], FILTER_VALIDATE_EMAIL)) {
     respond(false, "L'indirizzo email non è valido.", 422);
-}
-if (!$privacy) {
-    respond(false, 'Serve il consenso al trattamento dei dati.', 422);
 }
 if ($data['Telefono'] !== '' && !preg_match('/^[0-9+()\s.\/-]{6,25}$/', $data['Telefono'])) {
     respond(false, 'Il numero di telefono non è valido.', 422);
@@ -199,12 +195,10 @@ function rateLimited(string $ip): bool
     flock($handle, LOCK_UN);
     fclose($handle);
 
-    // Pulizia occasionale dei contatori scaduti
-    if (random_int(1, 50) === 1) {
-        foreach (glob($dir . '/*.json') ?: [] as $old) {
-            if (filemtime($old) < $now - $window) {
-                @unlink($old);
-            }
+    // Cancella le impronte più vecchie della finestra più lunga (24 ore): lo dichiara l'informativa privacy
+    foreach (glob($dir . '/*.json') ?: [] as $old) {
+        if (filemtime($old) < $now - $window) {
+            @unlink($old);
         }
     }
 
@@ -223,7 +217,7 @@ foreach ($data as $label => $value) {
 $body  = "Nuova richiesta di preventivo dal sito vegalogisticsolution.com\n\n";
 $body .= implode("\n", $lines);
 $body .= "\n\nDettagli:\n" . ($message !== '' ? $message : '—');
-$body .= "\n\n---\nInviata il " . date('d/m/Y H:i') . ' · Consenso privacy: sì';
+$body .= "\n\n---\nInviata il " . date('d/m/Y H:i') . ' · Informativa privacy mostrata nel modulo';
 
 $subject = '=?UTF-8?B?' . base64_encode(SUBJECT . ' · ' . $data['Azienda']) . '?=';
 $headers = implode("\r\n", [
@@ -237,7 +231,7 @@ $headers = implode("\r\n", [
 $sent = mail(MAIL_TO, $subject, $body, $headers, '-f' . MAIL_FROM);
 
 if (!$sent) {
-    error_log('[preventivo] invio mail fallito per ' . $data['Email']);
+    error_log('[preventivo] invio mail fallito');   // senza dati personali nei log
     respond(false, 'Invio non riuscito.', 500);
 }
 

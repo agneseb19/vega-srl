@@ -1991,24 +1991,14 @@ address {
   display: flex;
 }
 
-.consent {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
+/* Informativa breve sotto i campi del modulo */
+.privacy-note {
+  color: var(--muted);
   font-size: 0.9375rem;
-  font-weight: 400;
-  cursor: pointer;
+  line-height: 1.5;
 }
 
-.consent input {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0.15rem 0 0;
-  accent-color: var(--accent);
-}
-
-.consent a {
+.privacy-note a {
   color: var(--accent);
   text-underline-offset: 0.2em;
 }
@@ -2062,12 +2052,76 @@ address {
   margin-top: 1rem;
 }
 
-.placeholder {
+.prose h2 {
+  scroll-margin-top: 6rem;
+}
+
+.prose h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.prose p,
+.prose li {
+  line-height: 1.65;
+}
+
+.prose ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.prose li + li {
+  margin-top: 0.375rem;
+}
+
+.prose ul + p {
+  margin-top: 1rem;
+}
+
+.prose a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.prose__updated {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Indice della pagina */
+.toc {
+  margin-top: 2rem;
   padding: 1.25rem 1.5rem;
-  border: 1px dashed #b7c3d6;
   border-radius: var(--radius-sm);
   background: var(--tint);
-  color: var(--muted);
+}
+
+.toc__title {
+  font-weight: 500;
+}
+
+.toc ol {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
+  columns: 2 14rem;
+  column-gap: 2rem;
+}
+
+.toc li {
+  break-inside: avoid;
+  padding-block: 0.125rem;
+}
+
+/* Dati da confermare con il cliente: vanno tolti prima della pubblicazione */
+.da-confermare {
+  padding: 0.05em 0.35em;
+  border: 1px dashed #c58a00;
+  border-radius: 0.25rem;
+  background: #fff6db;
+  color: #6b4a00;
 }
 
 /* ---------- Pagine interne: tablet e telefono ---------- */
@@ -3547,7 +3601,7 @@ address {
   .field > label,
   .field .label,
   .choice span,
-  .consent {
+  .privacy-note {
     font-size: 1rem;
   }
 
