@@ -1,0 +1,35 @@
+# Vega Logistic Solution · https://vegalogisticsolution.com
+#
+# Motori di ricerca e ricerca AI (Google, Bing, ChatGPT search, Perplexity, Claude…): ammessi.
+# Crawler che raccolgono contenuti per ADDESTRARE modelli AI: esclusi per scelta prudenziale,
+# finché il cliente non decide diversamente. Toglierli da qui non cambia il posizionamento su Google.
+
+User-agent: *
+Disallow: /preventivo.php
+
+# --- Addestramento di modelli AI (non sono crawler di ricerca) ---
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://vegalogisticsolution.com/sitemap.xml

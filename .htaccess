@@ -1,0 +1,104 @@
+# =============================================================================
+# Vega Logistic Solution · https://vegalogisticsolution.com (SiteGround, Apache 2.4)
+# =============================================================================
+
+# ---------- Base ----------
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType image/webp                    .webp
+  AddType font/woff2                    .woff2
+  AddType image/svg+xml                 .svg
+  AddType image/x-icon                  .ico
+  AddType application/xml               .xml
+  AddCharset utf-8 .html .css .js .xml .txt .svg
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # ---------- Un solo indirizzo: https e senza www, con un unico redirect ----------
+  # La regola si applica solo al dominio di produzione: l'URL temporaneo di SiteGround
+  # e le anteprime locali non vengono reindirizzati.
+  RewriteCond %{HTTP_HOST} ^(www\.)?vegalogisticsolution\.com$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://vegalogisticsolution.com%{REQUEST_URI} [R=301,L,NE]
+
+  # ---------- La home ha un solo indirizzo: /index.html → / ----------
+  # THE_REQUEST guarda la richiesta originale, così il DirectoryIndex interno non crea loop.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # ---------- File e cartelle che non devono mai essere serviti ----------
+  # File nascosti (.git, .env, .DS_Store…), tranne .well-known (SSL e verifiche)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteRule (^|/)\. - [R=404,L]
+  # Materiale di lavoro, se mai caricato per errore
+  RewriteRule ^(materiale-cliente|\.taste-skill|node_modules)(/|$) - [R=404,L]
+</IfModule>
+
+# Estensioni di sviluppo, backup e documenti interni
+<FilesMatch "\.(md|log|ini|sh|sql|bak|old|orig|swp|zip|tar|gz|env|lock|yml|yaml|py|mjs|json)$">
+  Require all denied
+</FilesMatch>
+<Files "CREDITI.txt">
+  Require all denied
+</Files>
+
+# ---------- Compressione (SiteGround aggiunge anche gzip/brotli via NGINX) ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json application/ld+json image/svg+xml image/x-icon
+</IfModule>
+
+# ---------- Cache ----------
+# HTML, robots e sitemap: sempre ricontrollati, così gli aggiornamenti si vedono subito.
+# CSS e JS: sono richiamati con ?v=AAAAMMGG; a ogni modifica si cambia il numero
+# negli HTML, quindi possono restare in cache un anno.
+# Immagini, font e icone: nomi non versionati, cache di 30 giorni.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php|xml|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(css|js)$">
+    <If "%{QUERY_STRING} =~ /(^|&)v=\d+/">
+      Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    <Else>
+      Header set Cache-Control "no-cache, must-revalidate"
+    </Else>
+  </FilesMatch>
+
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# ---------- Sicurezza ----------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+  # HSTS solo sulle risposte già in https (un anno, senza sottodomini: le email restano su Google)
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+
+  # Content Security Policy: il sito usa solo risorse proprie.
+  # QUANDO SI AGGIUNGE IUBENDA (o altri servizi esterni) VA AMPLIATA, altrimenti il banner non parte.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+
+  # Endpoint del modulo e pagina 404 fuori dagli indici
+  <Files "preventivo.php">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </Files>
+  <Files "404.html">
+    Header always set X-Robots-Tag "noindex"
+  </Files>
+
+  Header unset X-Powered-By
+</IfModule>

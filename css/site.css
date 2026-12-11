@@ -3574,3 +3574,11 @@ address {
     animation: none !important;
   }
 }
+
+/* ---------- Pagina 404: pulsanti per ripartire ---------- */
+
+.notfound {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

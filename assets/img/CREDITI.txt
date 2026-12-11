@@ -1,9 +1,9 @@
 Foto da Pexels (Pexels License: uso commerciale gratuito, attribuzione non obbligatoria)
 Da sostituire con foto reali di Vega quando disponibili.
 
-flotta-*.jpg            https://www.pexels.com/photo/white-vans-parked-on-gray-concrete-road-4620555/
-carico-citta-*.jpg      https://www.pexels.com/photo/man-packing-boxes-into-a-truck-6699418/
-carico-magazzino-*.jpg  https://www.pexels.com/photo/delivery-man-getting-packages-from-a-van-6169177/
-corriere-*.jpg          https://www.pexels.com/photo/delivery-man-with-boxes-next-to-a-white-van-4391470/
-consegna-*.jpg          https://www.pexels.com/photo/man-opening-a-door-of-a-delivery-van-6407433/
-colli-*.jpg             https://www.pexels.com/photo/a-man-arranging-cardboard-boxes-in-the-van-7843982/
+flotta-*.webp            https://www.pexels.com/photo/white-vans-parked-on-gray-concrete-road-4620555/
+carico-citta-*.webp      https://www.pexels.com/photo/man-packing-boxes-into-a-truck-6699418/
+carico-magazzino-*.webp  https://www.pexels.com/photo/delivery-man-getting-packages-from-a-van-6169177/
+corriere-*.webp          https://www.pexels.com/photo/delivery-man-with-boxes-next-to-a-white-van-4391470/
+consegna-*.webp          https://www.pexels.com/photo/man-opening-a-door-of-a-delivery-van-6407433/
+colli-*.webp             https://www.pexels.com/photo/a-man-arranging-cardboard-boxes-in-the-van-7843982/
