@@ -298,7 +298,21 @@
           </ul>
         </aside>
 
-        <div class="quote">
+        <!-- Modulo sospeso: per mostrarlo togli "hidden" da id="modulo-sospeso" e aggiungilo a id="modulo-preventivo";
+             in preventivo.php imposta MODULO_ATTIVO = false. Per riattivare, operazioni inverse. -->
+        <div class="quote" id="modulo-sospeso" hidden>
+          <div class="quote__head">
+            <h2>Richiesta di preventivo</h2>
+          </div>
+          <p>Il modulo online è temporaneamente non disponibile. Per un preventivo contattateci direttamente:</p>
+          <ul>
+            <li>Email: <a href="mailto:info@vegalogisticsolution.com">info@vegalogisticsolution.com</a></li>
+            <li>Telefono: <a href="tel:+393473035212">+39 347 303 5212</a> · <a href="tel:+393935657724">+39 393 565 7724</a></li>
+          </ul>
+          <p>Lun–Ven, 8:30–18:00.</p>
+        </div>
+
+        <div class="quote" id="modulo-preventivo">
           <div class="quote__head">
             <h2 id="quote-title">Richiesta di preventivo</h2>
             <p>3 passi, circa un minuto</p>

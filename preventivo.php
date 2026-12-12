@@ -13,6 +13,10 @@ declare(strict_types=1);
 date_default_timezone_set('Europe/Rome');   // orario della richiesta nell'email, indipendente dal server
 
 // ---- Configurazione -------------------------------------------------------
+// Interruttore del modulo: false = nessun invio, risposta di errore (il JS aggiunge i recapiti).
+// Va usato insieme al blocco "modulo-sospeso" in contatti.html.
+const MODULO_ATTIVO = true;
+
 const MAIL_TO      = 'info@vegalogisticsolution.com';
 const MAIL_FROM    = 'sito@vegalogisticsolution.com';      // mittente tecnico sul dominio
 const SUBJECT      = 'Richiesta di preventivo dal sito';
@@ -48,6 +52,10 @@ function respond(bool $ok, string $message, int $status = 200): never
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     respond(false, 'Metodo non consentito.', 405);
+}
+
+if (!MODULO_ATTIVO) {
+    respond(false, 'Il modulo di preventivo è temporaneamente sospeso.', 503);
 }
 
 // ---- Controlli sulla richiesta --------------------------------------------

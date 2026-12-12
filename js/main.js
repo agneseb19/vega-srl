@@ -212,10 +212,13 @@
     });
   }
 
+  // Recapiti mostrati con ogni errore di invio, così la richiesta non va persa
+  const CONTACTS = "Scrivici a info@vegalogisticsolution.com o chiamaci al +39 347 303 5212 o al +39 393 565 7724.";
+
   // Esito dopo un invio senza JavaScript (redirect da preventivo.php)
   const esito = new URLSearchParams(window.location.search).get("esito");
   if (esito === "ok") showStatus("ok", "Richiesta inviata. Ti ricontatteremo entro 2 giorni lavorativi.");
-  if (esito === "errore") showStatus("error", "Invio non riuscito. Riprova o scrivici direttamente via email.");
+  if (esito === "errore") showStatus("error", `Invio non riuscito. ${CONTACTS}`);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -250,7 +253,9 @@
       if (form.classList.contains("is-stepped")) showStep(0, { focus: false });
       showStatus("ok", "Richiesta inviata. Ti ricontatteremo entro 2 giorni lavorativi.");
     } catch (error) {
-      showStatus("error", `${error.message} Riprova tra poco o scrivici direttamente via email.`);
+      // TypeError = rete assente o server irraggiungibile: il suo testo è tecnico e in inglese
+      const reason = error instanceof TypeError ? "Invio non riuscito: il server non risponde." : error.message;
+      showStatus("error", `${reason} ${CONTACTS}`);
     } finally {
       submit.removeAttribute("aria-busy");
       submit.disabled = false;
