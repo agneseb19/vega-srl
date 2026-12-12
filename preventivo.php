@@ -2,12 +2,15 @@
 /**
  * Vega Logistic Solution — invio della richiesta di preventivo.
  *
- * Riceve il POST del form in contatti.html e lo inoltra via email.
+ * Riceve il POST del form in contatti.html e lo inoltra via email con mail() di SiteGround
+ * alla casella aziendale su Google Workspace. Compatibile con PHP 8.1–8.4.
  * Risponde in JSON alle richieste fetch (Accept: application/json),
  * altrimenti reindirizza a contatti.html?esito=ok|errore (funziona anche senza JS).
  */
 
 declare(strict_types=1);
+
+date_default_timezone_set('Europe/Rome');   // orario della richiesta nell'email, indipendente dal server
 
 // ---- Configurazione -------------------------------------------------------
 const MAIL_TO      = 'info@vegalogisticsolution.com';
@@ -160,10 +163,10 @@ $headers = implode("\r\n", [
     'Reply-To: ' . $data['Email'],
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
+    'Content-Transfer-Encoding: quoted-printable',   // righe entro 76 caratteri anche con messaggi lunghi
 ]);
 
-$sent = mail(MAIL_TO, $subject, $body, $headers, '-f' . MAIL_FROM);
+$sent = mail(MAIL_TO, $subject, quoted_printable_encode($body), $headers, '-f' . MAIL_FROM);
 
 if (!$sent) {
     error_log('[preventivo] invio mail fallito');   // senza dati personali nei log
